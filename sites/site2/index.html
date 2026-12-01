@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Website 2 - Gọi API</title>
+  <style>
+    body { font-family: Arial, sans-serif; background:#f0f4f8; padding:30px; }
+    .card { background:#fff; max-width:650px; margin:auto; padding:25px 35px; border-radius:12px; box-shadow:0 4px 12px rgba(0,0,0,.15); }
+    table { width:100%; border-collapse:collapse; margin-top:15px; }
+    th, td { border:1px solid #ccc; padding:8px; text-align:left; }
+    th { background:#1e40af; color:#fff; }
+    button { padding:8px 16px; background:#1e40af; color:#fff; border:0; border-radius:6px; cursor:pointer; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>WEBSITE 2 - API Node-RED</h1>
+    <p><b>Họ và tên:</b> Vi Hồng Mai | <b>Mã sinh viên:</b> K235480106049</p>
+    <p><b>Lớp:</b> K59KMT | <b>Học phần:</b> Lập trình Web</p>
+    <hr>
+
+    <label>Tiền tối thiểu: <input type="number" id="min" value="0"></label>
+    <button onclick="taiDuLieu()">Tải dữ liệu</button>
+
+    <p id="thongbao"></p>
+    <table id="bang" style="display:none">
+      <thead><tr><th>#</th><th>Tên</th><th>Money</th><th>Xếp loại</th></tr></thead>
+      <tbody></tbody>
+    </table>
+    <p id="tong"></p>
+  </div>
+
+<script>
+async function taiDuLieu() {
+  const min = document.getElementById('min').value;
+  const tb = document.getElementById('thongbao');
+  try {
+    const res = await fetch('/api/vihongmai?min=' + encodeURIComponent(min));
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const data = await res.json();
+
+    tb.textContent = data.ok === 1 ? '✔ ' + data.msg : '✘ Có lỗi';
+    const tbody = document.querySelector('#bang tbody');
+    tbody.innerHTML = '';
+    data.dssv.forEach((sv, i) => {
+      tbody.innerHTML += `<tr><td>${i + 1}</td><td>${sv.name}</td><td>${sv.money}</td><td>${sv.xep_loai}</td></tr>`;
+    });
+    document.getElementById('bang').style.display = 'table';
+    const top = data.cao_nhat ? ` | Cao nhất: ${data.cao_nhat.name} (${data.cao_nhat.money})` : '';
+    document.getElementById('tong').textContent = 'Tổng money: ' + data.tong + top;
+  } catch (e) {
+    tb.textContent = 'Lỗi: ' + e.message;
+  }
+}
+taiDuLieu();
+</script>
+</body>
+</html>

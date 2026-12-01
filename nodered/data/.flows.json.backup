@@ -1,0 +1,67 @@
+[
+    {
+        "id": "52db5a54b86012f4",
+        "type": "tab",
+        "label": "Flow 1",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "flow_vihongmai",
+        "type": "tab",
+        "label": "API Vi Hong Mai",
+        "disabled": false,
+        "info": ""
+    },
+    {
+        "id": "node_in_vhm",
+        "type": "http in",
+        "z": "flow_vihongmai",
+        "name": "GET /api/vihongmai",
+        "url": "/api/vihongmai",
+        "method": "get",
+        "upload": false,
+        "skipBodyParsing": false,
+        "swaggerDoc": "",
+        "x": 160,
+        "y": 140,
+        "wires": [
+            [
+                "node_func_vhm"
+            ]
+        ]
+    },
+    {
+        "id": "node_func_vhm",
+        "type": "function",
+        "z": "flow_vihongmai",
+        "d": true,
+        "name": "Xử lý lọc, sắp xếp & tính tổng",
+        "func": "const data = [\n  { name: \"Vi Hồng Mai\",   money: 550 },\n  { name: \"Nguyễn Văn An\", money: 320 },\n  { name: \"Trần Thị Bình\", money: 480 },\n  { name: \"Lê Hoàng Nam\",  money: 150 },\n  { name: \"Phạm Thu Hà\",   money: 240 }\n];\n\n// 1. Đọc tham số ?min=... từ URL (mặc định 0)\nconst min = Number(msg.req.query.min) || 0;\n\n// 2. Lọc theo số tiền tối thiểu, sắp xếp giảm dần và gắn xếp loại\nconst dssv = data\n  .filter(sv => sv.money >= min)\n  .sort((a, b) => b.money - a.money)\n  .map(sv => ({\n    ...sv,\n    xep_loai: sv.money >= 400 ? \"Tốt\" : (sv.money >= 250 ? \"Khá\" : \"Trung bình\")\n  }));\n\n// 3. Tính tổng tiền và tìm người có số tiền cao nhất sau khi lọc\nconst tong = dssv.reduce((s, sv) => s + sv.money, 0);\nconst cao_nhat = dssv.length > 0 ? dssv[0] : null;\n\nmsg.payload = {\n  ok: 1,\n  msg: \"thành công\",\n  tong: tong,\n  cao_nhat: cao_nhat,\n  dssv: dssv\n};\n\nmsg.headers = { \"Content-Type\": \"application/json; charset=utf-8\" };\nreturn msg;\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 430,
+        "y": 140,
+        "wires": [
+            [
+                "node_out_vhm"
+            ]
+        ]
+    },
+    {
+        "id": "node_out_vhm",
+        "type": "http response",
+        "z": "flow_vihongmai",
+        "name": "Trả về JSON",
+        "statusCode": "",
+        "headers": {},
+        "x": 690,
+        "y": 140,
+        "wires": []
+    }
+]
