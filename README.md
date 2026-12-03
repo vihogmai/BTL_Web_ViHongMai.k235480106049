@@ -30,6 +30,8 @@ Người dùng truy cập hệ thống qua HTTPS. Yêu cầu đi qua Cloudflare,
 
 
 
+
+
 ![Mô hình hệ thống tổng quan](images/hinh_1.png)
 
 *Hình 1: Mô hình hệ thống tổng quan*
@@ -69,6 +71,8 @@ Người dùng truy cập hệ thống qua HTTPS. Yêu cầu đi qua Cloudflare,
 
 
 
+
+
 ![Task Manager hiển thị Virtualization: Enabled](images/hinh_2.png)
 
 *Hình 2: Task Manager hiển thị Virtualization: Enabled*
@@ -90,6 +94,8 @@ Người dùng truy cập hệ thống qua HTTPS. Yêu cầu đi qua Cloudflare,
 
 
 
+
+
 ![Cài đặt WSL2 và tạo tài khoản Ubuntu](images/hinh_3.png)
 
 *Hình 3: Cài đặt WSL2 và tạo tài khoản Ubuntu*
@@ -104,6 +110,8 @@ Mở PowerShell và chạy lệnh dưới đây. Cột `VERSION` phải là `2` 
 wsl -l -v
 
 ```
+
+
 
 
 
@@ -129,6 +137,9 @@ systemd=true
 ```
 
 
+
+![Tệp `/etc/wsl.conf` đã bật systemd](images/hinh_5.png)
+
 *Hình 5: Tệp `/etc/wsl.conf` đã bật systemd*
 
 **Cập nhật hệ thống và cài công cụ cần thiết:**
@@ -148,6 +159,9 @@ systemd=true
    ```
 
 
+
+![Cập nhật hệ thống và cài công cụ bằng apt](images/hinh_6.png)
+
 *Hình 6: Cập nhật hệ thống và cài công cụ bằng apt*
 
 **Đặt múi giờ Việt Nam (để log và ảnh khớp thời gian):**
@@ -158,6 +172,9 @@ timedatectl
 
 ```
 
+
+
+![Cấu hình múi giờ](images/hinh_7.png)
 
 *Hình 7: Cấu hình múi giờ*
 
@@ -181,6 +198,9 @@ curl -fsSL https://get.docker.com | sudo sh
 Script tự thêm kho lưu trữ của Docker, cài `docker-ce` và `docker-compose-plugin`. Vì đang chạy trong WSL, script hiển thị cảnh báo `"WSL DETECTED: We recommend using Docker Desktop for Windows"` và dừng 20 giây (`sleep 20`). Đây chỉ là khuyến nghị, không phải lỗi. Chờ script tự chạy tiếp để cài Docker Engine trực tiếp vào Ubuntu (khoảng 1 đến 3 phút).
 
 
+
+![Script cài Docker Engine trong Ubuntu](images/hinh_8.png)
+
 *Hình 8: Script cài Docker Engine trong Ubuntu*
 
 **Cho phép user hiện tại dùng Docker không cần sudo:**
@@ -201,6 +221,9 @@ docker run --rm hello-world
 
 ```
 
+
+
+![Docker và Docker Compose cài đặt thành công](images/hinh_9.png)
 
 *Hình 9: Docker và Docker Compose cài đặt thành công*
 
@@ -235,6 +258,9 @@ ls -la
 
 ```
 
+
+
+![Cấu trúc thư mục dự án](images/hinh_10.png)
 
 *Hình 10: Cấu trúc thư mục dự án*
 
@@ -273,6 +299,9 @@ BTL_Web_ViHongMai/
 3. Cloudflare cung cấp 2 name server (dạng `xxx.ns.cloudflare.com`). Ghi lại 2 giá trị này.
 
 
+
+![Name server Cloudflare cấp](images/hinh_11.png)
+
 *Hình 11: Name server Cloudflare cấp*
 
 **Đổi Name Server tại nhà đăng ký tên miền:**
@@ -282,12 +311,18 @@ BTL_Web_ViHongMai/
 2. Tìm mục **Quản lý DNS / Name Server** $\rightarrow$ chọn name server tùy chỉnh $\rightarrow$ dán 2 name server của Cloudflare $\rightarrow$ lưu.
 
 
+
+![Đổi name server tại nhà đăng ký](images/hinh_12.png)
+
 *Hình 12: Đổi name server tại nhà đăng ký*
 
 **Chờ kích hoạt:**
 
 Quay lại Cloudflare, bấm **Check nameservers now**. Quá trình có thể mất từ vài phút đến vài giờ. Khi trạng thái chuyển sang **Active** là hoàn tất.
 
+
+
+![Tên miền Active trên Cloudflare](images/hinh_13.png)
 
 *Hình 13: Tên miền Active trên Cloudflare*
 
@@ -305,6 +340,9 @@ Quay lại Cloudflare, bấm **Check nameservers now**. Quá trình có thể m�
 
 4. Ở bước chọn môi trường, chọn **Docker**, sao chép Token trong câu lệnh hiển thị (đoạn chuỗi dài sau `--token`). Không chạy câu lệnh đó vì tunnel sẽ chạy bằng container trong `docker-compose.yml`.
 
+
+
+![Tạo Cloudflare Tunnel](images/hinh_14.png)
 
 *Hình 14: Tạo Cloudflare Tunnel*
 
@@ -408,6 +446,10 @@ services:
 
 
 
+
+![Tệp `docker-compose.yml` (1)](images/hinh_15.png)
+![Tệp `docker-compose.yml` (2)](images/hinh_16.png)
+
 *Hình 15 & 16: Tệp `docker-compose.yml`*
 
 #### Bước 7. Viết cấu hình Nginx (Virtual Host cho nhiều tên miền)
@@ -502,6 +544,9 @@ nano sites/site1/index.html
 Website 2 có cấu trúc tương tự Website 1 (tiêu đề `WEBSITE 2`, nền màu khác). Ở Chương 3, tệp này được nâng cấp thêm JavaScript gọi API (mục 3.4).
 
 
+
+![Mã nguồn hai website trong VS Code](images/hinh_17.png)
+
 *Hình 17: Mã nguồn hai website trong VS Code*
 
 ### 2.5. KHỞI CHẠY HỆ THỐNG VÀ KIỂM TRA
@@ -527,6 +572,9 @@ docker compose up -d
 ```
 
 
+
+![Kéo image và chạy nền các container](images/hinh_18.png)
+
 *Hình 18: Kéo image và chạy nền các container*
 
 **Kiểm tra trạng thái các container:**
@@ -536,6 +584,9 @@ docker compose ps
 
 ```
 
+
+
+![Năm container đang chạy](images/hinh_19.png)
 
 *Hình 19: Năm container đang chạy*
 
@@ -549,8 +600,14 @@ docker compose logs cloudflared --tail 20
 ```
 
 
+
+![Nội dung `default.conf` và kết quả `nginx -t` báo "syntax is ok", "test is successful"](images/hinh_20.png)
+
 *Hình 20: Nội dung `default.conf` và kết quả `nginx -t` báo "syntax is ok", "test is successful"*
 
+
+
+![Log `cloudflared` báo tunnel đã kết nối](images/hinh_21.png)
 
 *Hình 21: Log `cloudflared` báo tunnel đã kết nối*
 
@@ -564,6 +621,9 @@ curl -I -H "Host: web2.vihongmai.id.vn" http://localhost
 
 Cả hai lệnh phải trả về `HTTP/1.1 200 OK`, chứng tỏ Nginx phân biệt đúng hai website theo tên miền.
 
+
+
+![Kiểm tra nội bộ bằng `curl`](images/hinh_22.png)
 
 *Hình 22: Kiểm tra nội bộ bằng `curl`*
 
@@ -584,6 +644,9 @@ Cả hai lệnh phải trả về `HTTP/1.1 200 OK`, chứng tỏ Nginx phân bi
 > *Lưu ý:* Trong ô URL phải nhập `nginx:80` (tên service trong Docker), không dùng `localhost`.
 
 
+
+![Tunnel ở trạng thái Healthy cùng danh sách 2 Public Hostname đã kết nối thành công](images/hinh_23.png)
+
 *Hình 23: Tunnel ở trạng thái Healthy cùng danh sách 2 Public Hostname đã kết nối thành công*
 
 #### Bước 11. Kiểm chứng kết quả trên trình duyệt qua tên miền thật
@@ -594,6 +657,9 @@ Cả hai lệnh phải trả về `HTTP/1.1 200 OK`, chứng tỏ Nginx phân bi
 
 Mở trình duyệt, gõ trực tiếp địa chỉ `https://web1.vihongmai.id.vn` (không dán link dạng Markdown, nếu không trình duyệt sẽ chuyển sang tìm kiếm).
 
+
+
+![Website 1 qua tên miền thật](images/hinh_24.png)
 
 *Hình 24: Website 1 qua tên miền thật*
 
@@ -606,8 +672,14 @@ Website 2 tại `https://web2.vihongmai.id.vn` được kiểm chứng đầy đ
 Mở `http://localhost:8080`, đăng nhập bằng tài khoản `root` và mật khẩu đặt trong tệp `.env`.
 
 
+
+![Trang đăng nhập phpMyAdmin](images/hinh_25.png)
+
 *Hình 25: Trang đăng nhập phpMyAdmin*
 
+
+
+![phpMyAdmin kết nối thành công tới máy chủ MariaDB](images/hinh_26.png)
 
 *Hình 26: phpMyAdmin kết nối thành công tới máy chủ MariaDB*
 
@@ -658,6 +730,9 @@ Mở `http://localhost:8080`, đăng nhập bằng tài khoản `root` và mật
 
 2. Giao diện Node-RED mở ra với trang làm việc (Flow) để kéo thả các node.
 
+
+
+![Giao diện Node-RED ban đầu](images/hinh_27.png)
 
 *Hình 27: Giao diện Node-RED ban đầu*
 
@@ -719,6 +794,9 @@ API `GET /api/vihongmai` trả về danh sách sinh viên cùng số tiền (`mo
 Từ ngăn `common`/`network` kéo 3 node vào trang làm việc và nối theo thứ tự: `http in` $\rightarrow$ `function` $\rightarrow$ `http response`.
 
 
+
+![Flow 3 node: `GET /api/vihongmai`* $\rightarrow$ *`Xử lý lọc, sắp xếp & tính tổng`* $\rightarrow$ *`Trả về JSON`](images/hinh_28.png)
+
 *Hình 28: Flow 3 node: `GET /api/vihongmai`* $\rightarrow$ *`Xử lý lọc, sắp xếp & tính tổng`* $\rightarrow$ *`Trả về JSON`*
 
 **Cấu hình node `http in`:**
@@ -729,6 +807,9 @@ Từ ngăn `common`/`network` kéo 3 node vào trang làm việc và nối theo 
 
 > *Lưu ý:* URL trong Node-RED giữ nguyên tiền tố `/api` vì Nginx dùng `proxy_pass http://nodered:1880/api/` (xem Bước 5).
 
+
+
+![Cấu hình node `http in`](images/hinh_29.png)
 
 *Hình 29: Cấu hình node `http in`*
 
@@ -775,6 +856,9 @@ return msg;
 ```
 
 
+
+![Mã thuật toán trong node `function`](images/hinh_30.png)
+
 *Hình 30: Mã thuật toán trong node `function`*
 
 **Cấu hình node `http response`:**
@@ -795,6 +879,9 @@ curl "http://localhost:1880/api/vihongmai?min=200"
 
 ```
 
+
+
+![Kiểm thử API bằng `curl`](images/hinh_31.png)
 
 *Hình 31: Kiểm thử API bằng `curl`*
 
@@ -833,6 +920,9 @@ docker compose restart nginx
 ```
 
 
+
+![Khối `location /api/` với `proxy_pass` trong `default.conf`](images/hinh_32.png)
+
 *Hình 32: Khối `location /api/` với `proxy_pass` trong `default.conf`*
 
 #### Bước 6. Kiểm thử API công khai trên trình duyệt
@@ -842,8 +932,14 @@ docker compose restart nginx
 Mở trình duyệt, truy cập `https://web2.vihongmai.id.vn/api/vihongmai`. Trình duyệt hiển thị JSON do Node-RED trả về.
 
 
+
+![API trả JSON qua tên miền thật](images/hinh_33.png)
+
 *Hình 33: API trả JSON qua tên miền thật*
 
+
+
+![API với tham số lọc `min=200`](images/hinh_34.png)
 
 *Hình 34: API với tham số lọc `min=200`*
 
@@ -929,6 +1025,9 @@ taiDuLieu();
 * Dữ liệu JSON được hiển thị thành bảng kèm tổng tiền và người có số tiền cao nhất; người dùng nhập `min` để lọc.
 
 
+
+![Mã nguồn JavaScript `fetch` trong VS Code và terminal](images/hinh_35.png)
+
 *Hình 35: Mã nguồn JavaScript `fetch` trong VS Code và terminal*
 
 ### 3.5. KIỂM THỬ TOÀN BỘ HỆ THỐNG
@@ -940,10 +1039,16 @@ taiDuLieu();
 Mở `https://web2.vihongmai.id.vn` (nhấn `Ctrl + F5` để tải lại bản mới nhất). Trang hiển thị thông tin sinh viên và bảng dữ liệu lấy từ API với `min = 0` (tổng `1740`).
 
 
+
+![Frontend hiển thị dữ liệu từ API](images/hinh_36.png)
+
 *Hình 36: Frontend hiển thị dữ liệu từ API*
 
 Nhập `min = 200` rồi bấm **Tải dữ liệu**, danh sách được lọc còn 4 người (tổng `1590`).
 
+
+
+![Frontend lọc dữ liệu theo tham số `min`](images/hinh_37.png)
 
 *Hình 37: Frontend lọc dữ liệu theo tham số `min`*
 
@@ -951,6 +1056,9 @@ Nhập `min = 200` rồi bấm **Tải dữ liệu**, danh sách được lọc 
 
 Mở DevTools (phím `F12`): thẻ **Network** cho thấy yêu cầu `/api/vihongmai` trả mã `200`; thẻ **Console** không có thông báo lỗi CORS hay Mixed Content.
 
+
+
+![DevTools Network và Console](images/hinh_38.png)
 
 *Hình 38: DevTools Network và Console*
 
