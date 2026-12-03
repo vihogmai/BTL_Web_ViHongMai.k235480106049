@@ -29,6 +29,9 @@ Bài tập lớn gồm hai phần nối tiếp nhau:
 Người dùng truy cập hệ thống qua HTTPS. Yêu cầu đi qua Cloudflare, theo đường hầm (Tunnel) về container `cloudflared` chạy trong Ubuntu (WSL2), sau đó được chuyển tới Nginx. Nginx dựa vào tên miền (header `Host`) để phân phối yêu cầu tới đúng website hoặc dịch vụ phía sau.
 
 
+
+![Mô hình hệ thống tổng quan](images/hinh_1.png)
+
 *Hình 1: Mô hình hệ thống tổng quan*
 
 * **Cloudflare** quản lý DNS, cung cấp HTTPS và nhận yêu cầu từ Internet.
@@ -65,6 +68,9 @@ Người dùng truy cập hệ thống qua HTTPS. Yêu cầu đi qua Cloudflare,
 3. Nếu là *Disabled*: khởi động lại máy, vào BIOS/UEFI và bật Intel VT-x hoặc AMD SVM (Virtualization Technology).
 
 
+
+![Task Manager hiển thị Virtualization: Enabled](images/hinh_2.png)
+
 *Hình 2: Task Manager hiển thị Virtualization: Enabled*
 
 **Cài đặt WSL2 và Ubuntu:**
@@ -83,6 +89,9 @@ Người dùng truy cập hệ thống qua HTTPS. Yêu cầu đi qua Cloudflare,
 4. Khi cửa sổ Ubuntu xuất hiện, nhập username (`vihongmai`) và mật khẩu (nhập hai lần). Khi gõ mật khẩu trong Linux, màn hình không hiển thị ký tự nào, đó là bình thường.
 
 
+
+![Cài đặt WSL2 và tạo tài khoản Ubuntu](images/hinh_3.png)
+
 *Hình 3: Cài đặt WSL2 và tạo tài khoản Ubuntu*
 
 > *Lưu ý:* Ở lần nhập đầu hai mật khẩu bị gõ lệch nên hệ thống báo `"Sorry, passwords do not match"`. Chọn `Try again?` $\rightarrow$ `y` rồi nhập lại (xem mục 2.6).
@@ -96,6 +105,9 @@ wsl -l -v
 
 ```
 
+
+
+![Ubuntu chạy trên WSL phiên bản 2](images/hinh_4.png)
 
 *Hình 4: Ubuntu chạy trên WSL phiên bản 2*
 
